@@ -7,7 +7,7 @@ export const tokenMiddleware = (req, res, next) => {
     const autorizacion = req.headers.authorization;
 
     if (!autorizacion || autorizacion.split(" ")[0] !== "Bearer") {
-        return res.status(401).json({ error: "Token con formato incorrecto" });
+        return res.status(401).json({ "error": "Token con formato incorrecto" });
     }
 
     try {
@@ -17,13 +17,11 @@ export const tokenMiddleware = (req, res, next) => {
         next();
     } catch (error) {
         if (error.name === "TokenExpiredError") {
-            return res.status(401).json({ "Error": "Token expirado" });
+            return res.status(401).json({ "error": "Token expirado" });
         }
 
         if (error.name === 'JsonWebTokenError') {
-            return res.status(401).json({
-                "Error": "Token inválido o alterado. Acceso denegado."
-            });
+            return res.status(401).json({"error": "Token inválido o alterado. Acceso denegado."});
         }
 
         next(new ErrorApp("Error al verificar el token", 401));

@@ -1,0 +1,17 @@
+POST http://localhost:1234/api/usuarios/register
+Content-Type: application/json
+
+{
+    "nombre": "Gabo",
+    "email": "gabriel@gmail.com",
+    "password": "gabo_1234@"
+}
+
+###
+POST http://localhost:1234/api/usuarios/login
+Content-Type: application/json  
+
+{
+    "email": "gabriel@gmail.com",
+    "password": "gabo_1234@"
+}

@@ -1,0 +1,71 @@
+version: '3.8'
+services:
+
+  postgres_db:
+
+    image: postgres:17-alpine
+
+    container_name: videojuegos_db_contenedor
+
+    restart: always
+
+    environment:
+      POSTGRES_USER: ${USER_BD_POSTGRESQL}
+      POSTGRES_PASSWORD: ${PASSWORD_BD_POSTGRESQL}
+      POSTGRES_DB: ${NAME_BD_POSTGRESQL}
+
+    ports:
+      - "${PORT_BD_POSTGRESQL}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - red_videojuegos
+
+  redis_db:
+    image: redis:7-alpine
+    container_name: videojuegos_redis_contenedor
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - red_videojuegos
+
+  api_videojuegos:
+
+    build: .
+    image: videojuegos_api_imagen
+    container_name: videojuegos_api_contenedor
+
+    restart: always
+
+    ports:
+      - "1234:1234"
+
+    environment:
+      NODE_ENV: production
+
+      HOST_BD: ${HOST_BD_POSTGRESQL} # Toma el host del archivo .env
+
+      PORT_BD: 5432
+      USER_BD: ${USER_BD_POSTGRESQL}
+      PASSWORD_BD: ${PASSWORD_BD_POSTGRESQL}
+      NAME_BD: ${NAME_BD_POSTGRESQL}
+      HOST_REDIS: ${HOST_REDIS}
+      PORT_REDIS: ${PORT_REDIS}
+      PORT_API: ${PORT_API}
+
+    depends_on:
+      - postgres_db
+      - redis_db
+
+    networks:
+      - red_videojuegos
+
+volumes:
+  postgres_data:
+
+networks:
+  red_videojuegos:
+    driver: bridge

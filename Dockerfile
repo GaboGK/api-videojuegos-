@@ -1,0 +1,7 @@
+FROM node:current
+WORKDIR /app
+COPY package*.json /app
+RUN npm install
+COPY . /app
+EXPOSE 1234
+CMD ["node", "index.js"]

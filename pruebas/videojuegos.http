@@ -1,0 +1,42 @@
+POST http://localhost:1234/api/videojuegos
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c3VhcmlvIjo4Miwicm9sIjoidXN1YXJpbyIsImlhdCI6MTc5MDE4MzM2MywiZXhwIjoxNzkwMTg2OTYzfQ.bVndXSv36glEi7qyRupzbavPgV6K-zNVuHpEEG4GQW8
+
+{
+    "nombreVideojuego": "Videojuego de prueba",
+    "precioVideojuego": 200,
+    "anioVideojuego": 1999,
+    "idDesarrollador": 1,
+    "idGenero": 2,
+    "plataformas": [1,2]
+}
+
+###
+GET http://localhost:1234/api/videojuegos?page=1&limit=10
+
+###
+GET http://localhost:1234/api/videojuegos?nombre_videojuego_desc&page=1&limit=20
+
+###
+GET http://localhost:1234/api/videojuegos?precio_mayor_a=2000&nombre_videojuego_asc&page=1&limit=10
+
+###
+GET http://localhost:1234/api/videojuegos/3
+
+###
+PUT http://localhost:1234/api/videojuegos/4
+Content-Type: application/json
+Authorization: Bearer 
+
+{
+    "nombre_videojuego": "GTA5",
+    "precio_videojuego": 1400,
+    "anio_videojuego": 2022,
+    "id_desarrollador": 1,
+    "id_genero": 1,
+    "plataformas": [1, 2, 3, 4]
+}
+
+###
+DELETE http://localhost:1234/api/videojuegos/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF91c3VhcmlvIjoyLCJyb2wiOiJhZG1pbiIsImlhdCI6MTc4OTI2NzkwNiwiZXhwIjoxNzg5MjcxNTA2fQ.zi7-Pw3ZA3RtM8nXA-FyXeJISOpOTAjVM40-lfPVqUw
