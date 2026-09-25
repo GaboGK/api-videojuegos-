@@ -423,7 +423,7 @@ http://localhost:1234
 Consulta de videojuegos con paginación:
 
 ``` http
-GET http://localhost:1234/videojuegos?page=1&limit=10
+GET http://localhost:1234/api/videojuegos?page=1&limit=10
 ```
 
 Ejemplo de respuesta:
@@ -448,7 +448,7 @@ Ejemplo de respuesta:
       ]
     }
   ]
-}
+}...
 ```
 
 ## Estructura del proyecto
@@ -465,6 +465,7 @@ api_videojuegos_linux/
 │   ├── schemas/
 │   ├── services/
 │   └── utils/
+│   └── app.js
 │
 ├── pruebas/
 │
@@ -473,7 +474,6 @@ api_videojuegos_linux/
 ├── docker-compose.yml
 ├── Dockerfile
 ├── index.js
-├── app.js
 ├── package.json
 ├── package-lock.json
 └── README.md
@@ -485,7 +485,7 @@ Proyecto funcional de aprendizaje de desarrollo backend.
 
 Durante el desarrollo se aplicaron conceptos como:
 
-- Diseño de APIs REST.
+- APIs REST.
 - Separación de responsabilidades.
 - Arquitectura por capas.
 - PostgreSQL.
